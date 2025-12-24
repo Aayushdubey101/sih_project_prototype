@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jharkhand Tourism Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 600px; width: 100%; }
+    .popup-img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+    .popup-title {
+      font-weight: bold;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h2>Jharkhand Tourism Map</h2>
+  <div id="map"></div>
+
+  <script>
+    var map = L.map('map').setView([23.6102, 85.2799], 9);
+
+    // Tile Layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Places Data (consistent image paths matching gallery images)
+    var places = [
+      {
+        name: "Hundru Falls",
+        coords: [23.3830, 85.3533],
+        img: "Hundru falls.jpg",
+        desc: "One of the highest waterfalls in Jharkhand, located on Subarnarekha river."
+      },
+      {
+        name: "Dassam Falls",
+        coords: [22.5647, 85.5200],
+        img: "Dassam falls.jpg",
+        desc: "A spectacular waterfall near Ranchi, popular among tourists."
+      },
+      {
+        name: "Jonha Falls",
+        coords: [23.4500, 85.5667],
+        img: "Jonha falls.jpg",
+        desc: "Also called Gautamdhara Falls, a scenic waterfall with stairs to reach."
+      },
+      {
+        name: "Lodh Waterfall",
+        coords: [23.3023, 84.5398],
+        img: "Lodh waterfalls.jpg",
+        desc: "Tallest waterfall in Jharkhand, inside Palamau Tiger Reserve."
+      },
+      {
+        name: "Netarhat",
+        coords: [23.4737, 84.2702],
+        img: "Netarhat.jpg",
+        desc: "Known as Queen of Chotanagpur, famous for sunrise & sunset views."
+      },
+      {
+        name: "Parasnath Hills",
+        coords: [23.9814, 86.1467],
+        img: "Parashnath.jpg",
+        desc: "A holy Jain pilgrimage site, highest hill in Jharkhand."
+      }
+    ];
+
+    // Custom icon for tourism places
+    var tourismIcon = L.icon({
+      iconUrl: 'https://cdn-icons-png.flaticon.com/512/854/854878.png',
+      iconSize: [30, 30],
+      iconAnchor: [15, 30],
+      popupAnchor: [0, -30]
+    });
+
+    // Add markers with popups
+    places.forEach(function(place) {
+      let popupContent = `
+        <div>
+          ${place.img ? `<img src="${place.img}" class="popup-img"/>` : ""}
+          <div class="popup-title">${place.name}</div>
+          <div>${place.desc}</div>
+        </div>
+      `;
+      L.marker(place.coords, {icon: tourismIcon}).addTo(map)
+        .bindPopup(popupContent);
+    });
+  </script>
+</body>
+</html>
