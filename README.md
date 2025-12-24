@@ -13,6 +13,17 @@ This is **not a complete production-ready application**.
 
 ---
 
+## 📚 Documentation
+
+- **[Project Structure](docs/PROJECT_STRUCTURE.md)** - Detailed explanation of folders and files
+- **[Frontend Architecture](docs/FRONTEND.md)** - React components, hooks, and UI details
+- **[Backend Architecture](docs/BACKEND.md)** - API routes, database, and server setup
+- **[Project Status](docs/PROJECT_STATUS.md)** - Current completion status and roadmap
+- **[TODO](TODO.md)** - 1-month development roadmap
+- **[Changelog](CHANGELOG.md)** - Version history and changes
+
+---
+
 ## 🎯 Purpose of This Prototype
 
 - Showcase a modern **UI/UX design** for a tourism portal  
